@@ -4,7 +4,7 @@
 
 # 👁️ Sistema de Asistencia Facial IoT con IA
 
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/Visión-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge)](https://streamlit.io/) [![Flask](https://img.shields.io/badge/Enrolamiento-Flask%20REST-000000?logo=flask&logoColor=white&style=for-the-badge)](https://flask.palletsprojects.com/) [![Firebase](https://img.shields.io/badge/Cloud-Firebase%20Firestore-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)](https://firebase.google.com/)
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/Visi%C3%B3n-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge)](https://streamlit.io/) [![Flask](https://img.shields.io/badge/Enrolamiento-Flask%20REST-000000?logo=flask&logoColor=white&style=for-the-badge)](https://flask.palletsprojects.com/) [![Firebase](https://img.shields.io/badge/Cloud-Firebase%20Firestore-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)](https://firebase.google.com/)
 
 </div>
 
