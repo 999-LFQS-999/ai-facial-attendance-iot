@@ -1,64 +1,129 @@
-# Sistema de Asistencia Facial IoT con IA (`OpenCV` + `face_recognition` + `Streamlit` + `Firebase`)
+<div align="center">
 
-Servidor de reconocimiento facial y control de asistencia en tiempo real diseñado para conectarse a un nodo de cámara IP (especialmente el proyecto móvil compañero **[`android-mjpeg-camera-node`](../android-mjpeg-camera-node)** o una webcam local), con enrolamiento dinámico vía Flask, prevención de duplicados mediante *cooldown* en **SQLite**, sincronización opcional con **Firebase Firestore** y panel analítico en **Streamlit**.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:2563EB,100:F97316&height=200&section=header&text=AI%20Facial%20Attendance%20IoT&fontSize=42&fontColor=F8FAFC&desc=Reconocimiento%20Facial%20128D%2C%20Liveness%20EAR%2C%20Streamlit%20%26%20Firebase%20Cloud&descSize=16&descColor=DBEAFE" width="100%" />
+
+# 👁️ Sistema de Asistencia Facial IoT con IA
+
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/Visión-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge)](https://streamlit.io/) [![Flask](https://img.shields.io/badge/Enrolamiento-Flask%20REST-000000?logo=flask&logoColor=white&style=for-the-badge)](https://flask.palletsprojects.com/) [![Firebase](https://img.shields.io/badge/Cloud-Firebase%20Firestore-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)](https://firebase.google.com/)
+
+</div>
 
 ---
 
-## Arquitectura e Integración con Nodo Móvil Android
+### 🌟 Resumen Ejecutivo & Ecosistema Compañero
 
-```text
-  [android-mjpeg-camera-node (Android CameraX + NanoHTTPD)]
-      ├── GET  http://<PHONE_IP>:8080/video   ──► Stream MJPEG en vivo ──► [OpenCV + face_recognition (128D HOG)]
-      └── POST http://<LAPTOP_IP>:5000/register ─► Enrolamiento caliente ──►   (Instancia única + threading.Lock)
-                                                                                       │
-                     ┌─────────────────────────────────────────────────────────────────┴───────────┐
-                     ▼                                                                             ▼
-       [SQLite (asistencia.db, Cooldown 5m)]                                        [Firebase Firestore (Opcional)]
-                     └──────────────────────────────► [Dashboard Streamlit (app.py)] ◄─────────────┘
+El control de asistencia tradicional requiere hardware biométrico propietario o captura manual propensa a suplantaciones. **AI Facial Attendance IoT** transforma cualquier smartphone Android (mediante su nodo compañero **[`android-mjpeg-camera-node`](../android-mjpeg-camera-node)**) o webcam local en un sistema biométrico en tiempo real que **reconoce rostros con embeddings de 128 dimensiones**, **enrola nuevos miembros en caliente sin reiniciar el sistema** y sincroniza asistencias con ventana anti-duplicados (**SQLite Cooldown**) y **Firebase Firestore**.
+
+---
+
+## 🏛️ Arquitectura Integrada (Nodo Android + Servidor IA)
+
+```mermaid
+graph TD
+    subgraph Mobile ["NODO MÓVIL ANDROID"]
+        A["android-mjpeg-camera-node (CameraX + NanoHTTPD)"]
+    end
+
+    subgraph Server ["SERVIDOR IA PYTHON - INSTANCIA ÚNICA COMPARTIDA"]
+        B["Flask Thread (:5000) /register & /delete (X-API-Key)"]
+        C["VisionAttendanceSystem (threading.Lock + 128D HOG)"]
+        D["Anti-Spoofing Opcional (Eye Aspect Ratio - EAR)"]
+        E["Streamlit Dashboard en Vivo (app.py)"]
+    end
+
+    subgraph Storage ["PERSISTENCIA HÍBRIDA"]
+        F["SQLite Local (asistencia.db + Cooldown 5 min)"]
+        G["Firebase Firestore (Cloud CRUD, save_local=False)"]
+    end
+
+    A -->|GET :8080/video MJPEG Stream| C
+    A -->|POST :5000/register Multipart JPEG| B
+    B -->|Actualiza Encodings en RAM| C
+    C <--> D
+    C <--> E
+    C -->|Registra Asistencia Única| F
+    C -->|Sincroniza Nube| G
+    G -.->|Fallback Automático| F
+
+    classDef mob fill:#311042,stroke:#EC4899,stroke-width:2px,color:#F1F5F9;
+    classDef srv fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F1F5F9;
+    classDef db fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#F1F5F9;
+
+    class A mob;
+    class B,C,D,E srv;
+    class F,G db;
 ```
 
 ---
 
-## Características Técnicas
+## 🔀 Flujo de Enrolamiento Caliente y Reconocimiento Biométrico
 
-* **Instancia Única Compartida Flask + Streamlit (`app.py`):** Los registros faciales recibidos en caliente vía `POST /register` actualizan directamente en memoria la misma instancia usada por el lector de video de Streamlit.
-* **Sincronización Cloud sin Duplicados (`firebase_manager.py`):** Registro local con control de *cooldown* (`db_manager.py`) y parámetro `save_local=False` al replicar hacia Firestore para evitar escrituras duplicadas en SQLite.
-* **Seguridad de Endpoints (`X-API-Key`):** Si se define la variable de entorno `ENROLLMENT_API_KEY`, los endpoints `POST /register` y `POST/DELETE /delete` exigen la cabecera `X-API-Key` validada en tiempo constante (`hmac.compare_digest`).
-* **Anti-Spoofing Opcional por EAR (`ENABLE_LIVENESS_EAR`):** Calcula el *Eye Aspect Ratio* (`calcular_ear`) sobre 6 puntos oculares cuando `ENABLE_LIVENESS_EAR=true`.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Cam as App Android (CameraX)
+    participant Flask as Flask API (:5000)
+    participant Core as VisionAttendanceSystem (Shared Lock)
+    participant DB as SQLite Cooldown + Firestore
 
----
-
-## Instalación y Configuración
-
-1. **Instalar dependencias (Python 3.10 / 3.11 recomendado):**
-   ```bash
-   pip install --upgrade pip "setuptools<70"
-   pip install dlib-bin
-   pip install -r requirements.txt
-   ```
-2. **Preparar configuración local (archivos ignorados por Git):**
-   ```bash
-   cp settings.example.json settings.json
-   # Opcional para Firebase Cloud Firestore:
-   cp serviceAccountKey.example.json serviceAccountKey.json
-   ```
-   Edita `settings.json` con la URL MJPEG de tu app móvil (`http://<IP_TELEFONO>:8080/video`) o `"0"` para webcam USB.
-
-3. **Variables de entorno opcionales:**
-   * `ENROLLMENT_API_KEY`: clave secreta para proteger `/register` y `/delete`.
-   * `ENABLE_LIVENESS_EAR=true`: activa verificación ocular EAR antes de registrar asistencia.
+    Cam->>Flask: POST /register (X-API-Key + name + JPEG 90%)
+    Flask->>Core: Validación HMAC + extracción embedding 128D
+    Core-->>Flask: Actualiza known_face_encodings en tiempo real
+    loop Cada N frames del Stream :8080/video
+        Cam->>Core: Frame MJPEG -> Detección HOG + Distancia <= 0.55
+        opt ENABLE_LIVENESS_EAR = true
+            Core->>Core: Verifica Eye Aspect Ratio >= EAR_BLINK_THRESHOLD
+        end
+        Core->>DB: Registra SQLite (cooldown 300s) + Firestore (save_local=False)
+    end
+```
 
 ---
 
-## Ejecución y Pruebas
+## 🛠️ Correcciones Clave Aplicadas
+
+* **Instancia Única Compartida (`app.py`):** Streamlit reutiliza `servidor_enrolamiento_activo`, eliminando el bug de doble instancia donde un usuario registrado vía Android no era visible en el stream hasta reiniciar.
+* **Sin Doble Escritura SQLite (`firebase_manager.py`):** Parámetro `save_local=False` cuando `main_vision.py` ya registró la marca local en `Database`.
+* **Seguridad de Endpoints (`main_vision.py` · `config.py`):** Validación en tiempo constante (`hmac.compare_digest`) vía `X-API-Key` cuando se configura `ENROLLMENT_API_KEY`.
+* **Liveness Ocular (`calcular_ear`):** Detección opcional de ojos abiertos/parpadeo mediante 6 landmarks oculares.
+* **Higiene Biométrica y Secretos:** Excluidos `serviceAccountKey.json`, `dataset/*.jpg`/`*.jpeg`, `asistencia.db` y `settings.json` con IPs personales (incluye plantillas `.example.json`).
+
+---
+
+## 📂 Estructura del Repositorio
+
+```text
+ai-facial-attendance-iot/
+├── app.py                          # Panel interactivo Streamlit (KPIs, stream y gestión CRUD)
+├── main_vision.py                  # Motor OpenCV/face_recognition + Flask API + EAR Liveness
+├── config.py                       # Configuración centralizada, EAR y variables de entorno
+├── db_manager.py                   # SQLite con cooldown por persona (300 s por defecto)
+├── firebase_manager.py             # CRUD Cloud Firestore con fallback automático a SQLite
+├── dataset/README.md               # Directorio de rostros (imágenes ignoradas en Git)
+├── settings.example.json           # Plantilla de cámara y tolerancia
+├── serviceAccountKey.example.json  # Plantilla de credenciales Firebase Admin
+├── tests/test_attendance_core.py   # Pruebas unitarias (Cooldown, Cloud, EAR y Auth Flask)
+└── requirements.txt                # Dependencias completas (incl. face-recognition y requests)
+```
+
+---
+
+## 🚀 Instalación, Configuración y Pruebas
 
 ```bash
-# Ejecutar pruebas unitarias (SQLite cooldown, Cloud sin duplicado, EAR y Auth Flask)
+# 1. Instalar dependencias (Python 3.10 / 3.11)
+pip install --upgrade pip "setuptools<70"
+pip install dlib-bin
+pip install -r requirements.txt
+
+# 2. Configurar plantillas locales (ignoradas por Git)
+cp settings.example.json settings.json
+# Opcional para Firebase Firestore:
+cp serviceAccountKey.example.json serviceAccountKey.json
+
+# 3. Ejecutar suite de pruebas unitarias
 python -m unittest tests/test_attendance_core.py -v
 
-# Iniciar Dashboard Streamlit + servidor Flask :5000
+# 4. Iniciar Dashboard + servidor de enrolamiento (:5000)
 run_dashboard.bat
-
-# Iniciar motor de visión directo con ventana OpenCV
-python main_vision.py
 ```
