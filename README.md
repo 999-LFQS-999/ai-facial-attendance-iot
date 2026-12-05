@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:2563EB,100:F97316&height=200&section=header&text=AI%20Facial%20Attendance%20IoT&fontSize=42&fontColor=F8FAFC&desc=Reconocimiento%20Facial%20128D%2C%20Liveness%20EAR%2C%20Streamlit%20%26%20Firebase%20Cloud&descSize=16&descColor=DBEAFE" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:2563EB,100:F97316&height=200&section=header&text=AI%20Facial%20Attendance%20IoT&fontSize=42&fontColor=F8FAFC&desc=Reconocimiento%20Facial%20128D%2C%20Liveness%20EAR%2C%20Streamlit%20%2B%20Firebase%20Cloud&descSize=16&descColor=DBEAFE" width="100%" />
 
 # 👁️ Sistema de Asistencia Facial IoT con IA
 
@@ -19,19 +19,19 @@ El control de asistencia tradicional requiere hardware biométrico propietario o
 ## 🏛️ Arquitectura Integrada (Nodo Android + Servidor IA)
 
 ```mermaid
-graph TD
-    subgraph Mobile ["NODO MÓVIL ANDROID"]
+flowchart TD
+    subgraph Mobile["NODO MÓVIL ANDROID"]
         A["android-mjpeg-camera-node (CameraX + NanoHTTPD)"]
     end
 
-    subgraph Server ["SERVIDOR IA PYTHON - INSTANCIA ÚNICA COMPARTIDA"]
+    subgraph Server["SERVIDOR IA PYTHON - INSTANCIA ÚNICA COMPARTIDA"]
         B["Flask Thread (:5000) /register & /delete (X-API-Key)"]
         C["VisionAttendanceSystem (threading.Lock + 128D HOG)"]
         D["Anti-Spoofing Opcional (Eye Aspect Ratio - EAR)"]
         E["Streamlit Dashboard en Vivo (app.py)"]
     end
 
-    subgraph Storage ["PERSISTENCIA HÍBRIDA"]
+    subgraph Storage["PERSISTENCIA HÍBRIDA"]
         F["SQLite Local (asistencia.db + Cooldown 5 min)"]
         G["Firebase Firestore (Cloud CRUD, save_local=False)"]
     end
