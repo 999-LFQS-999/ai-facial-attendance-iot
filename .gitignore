@@ -1,0 +1,22 @@
+# Credenciales, configuracion local y base de datos
+serviceAccountKey.json
+asistencia.db*
+settings.json
+.env
+
+# Fotos biometricas reales (conservar solo dataset/README.md)
+dataset/*.jpg
+dataset/*.jpeg
+dataset/*.png
+dataset/*.webp
+dataset/*.bmp
+
+# Entornos y cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.DS_Store
+Thumbs.db

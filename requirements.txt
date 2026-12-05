@@ -1,0 +1,26 @@
+# =============================================================================
+# DEPENDENCIAS - SISTEMA DE ASISTENCIA IOT Y VISIÓN ARTIFICIAL (Python 3.11)
+# =============================================================================
+# Todas las librerías se instalan como binarios precompilados (SIN necesidad de Visual Studio C++):
+#
+# Instalación recomendada:
+#   pip install --upgrade pip "setuptools<70"
+#   pip install dlib-bin
+#   pip install face-recognition --no-deps
+#   pip install face_recognition_models opencv-python numpy pandas streamlit streamlit-autorefresh Pillow
+
+dlib-bin>=20.0.0
+face-recognition>=1.3.0
+face-recognition-models>=0.3.0
+click>=8.0.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+streamlit>=1.30.0
+streamlit-autorefresh>=1.0.1
+Pillow>=10.0.0
+flask>=3.0.0
+requests>=2.31.0
+firebase-admin>=6.0.0
+setuptools<70
+

@@ -1,0 +1,5 @@
+{
+    "camera_source": "http://192.168.1.50:8080/video",
+    "cooldown_seconds": 300,
+    "tolerance": 0.55
+}
