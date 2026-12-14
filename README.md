@@ -1,129 +1,108 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:2563EB,100:F97316&height=200&section=header&text=AI%20Facial%20Attendance%20IoT&fontSize=42&fontColor=F8FAFC&desc=Reconocimiento%20Facial%20128D%2C%20Liveness%20EAR%2C%20Streamlit%20%2B%20Firebase%20Cloud&descSize=16&descColor=DBEAFE" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:2563EB,100:F97316&height=200&section=header&text=BioGate%20IoT%20Attendance%20v2.0&fontSize=42&fontColor=F8FAFC&desc=Biometr%C3%ADa%20128D%2C%20Liveness%20EAR%2C%20Edge%20Android%20%2B%20Pre-N%C3%B3mina%20RBAC&descSize=16&descColor=DBEAFE" width="100%" />
 
-# 👁️ Sistema de Asistencia Facial IoT con IA
+# 👁️ BioGate IoT Attendance v2.0 (`ai-facial-attendance-iot`)
 
-[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![OpenCV](https://img.shields.io/badge/Visi%C3%B3n-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white&style=for-the-badge)](https://streamlit.io/) [![Flask](https://img.shields.io/badge/Enrolamiento-Flask%20REST-000000?logo=flask&logoColor=white&style=for-the-badge)](https://flask.palletsprojects.com/) [![Firebase](https://img.shields.io/badge/Cloud-Firebase%20Firestore-FFCA28?logo=firebase&logoColor=black&style=for-the-badge)](https://firebase.google.com/)
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/Hub%20API-FastAPI%20%2B%20JWT%20RBAC-009688?logo=fastapi&logoColor=white&style=for-the-badge)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-2563EB?logo=react&logoColor=white&style=for-the-badge)](https://react.dev/) [![OpenCV](https://img.shields.io/badge/Visi%C3%B3n-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Android Edge](https://img.shields.io/badge/Edge%20Node-Android%20MJPEG%20v2.0-22D3EE?logo=android&logoColor=black&style=for-the-badge)](../android-mjpeg-camera-node)
 
 </div>
 
 ---
 
-### 🌟 Resumen Ejecutivo & Ecosistema Compañero
+### 🌟 Propuesta Comercial & Ecosistema Edge-to-Hub
 
-El control de asistencia tradicional requiere hardware biométrico propietario o captura manual propensa a suplantaciones. **AI Facial Attendance IoT** transforma cualquier smartphone Android (mediante su nodo compañero **[`android-mjpeg-camera-node`](../android-mjpeg-camera-node)**) o webcam local en un sistema biométrico en tiempo real que **reconoce rostros con embeddings de 128 dimensiones**, **enrola nuevos miembros en caliente sin reiniciar el sistema** y sincroniza asistencias con ventana anti-duplicados (**SQLite Cooldown**) y **Firebase Firestore**.
+**BioGate IoT Attendance v2.0** transforma smartphones Android dedicados (mediante su nodo compañero **[`android-mjpeg-camera-node`](../android-mjpeg-camera-node)** v2.0) o cámaras IP/USB en una plataforma empresarial de control de asistencia **Dual-Mode**:
+
+1. **Interactive Showcase en Render (`VITE_APP_MODE=showcase`):** Vitrina gratuita sin webcam ni `dlib` para demostrar Kiosko en puerta, telemetría Android Edge, alertas Anti-Spoofing EAR, aforo en vivo, justificaciones RRHH y pre-nómina exportable.
+2. **Núcleo Productivo On-Premise (`FastAPI v2` + `OpenCV/dlib` + `SQLite WAL` + `Firebase Firestore`):** API RBAC completa (`backend_v2/`), motor de visión (`main_vision.py`) y autenticación `X-API-Key` para nodos de puerta.
 
 ---
 
-## 🏛️ Arquitectura Integrada (Nodo Android + Servidor IA)
+## 🎯 5 Capacidades Empresariales Clave
+
+1. **Turnos, Tardanzas & Justificaciones RRHH:** Evalúa `IN`/`OUT` contra horario y tolerancia (`ON_TIME` / `LATE`), permitiendo a RRHH justificar tardanzas (`Certificado Médico`, `Comisión Externa`, `Permiso Autorizado`) con trazabilidad en `audit_logs`.
+2. **Alertas Anti-Spoofing por Liveness EAR:** Si el *Eye Aspect Ratio* (`ear_score < 0.21`) detecta una fotografía o pantalla, bloquea el fichaje y crea una alerta `OPEN` en `spoof_alerts` para revisión de Guardia.
+3. **Aforo en Vivo ("Quién Está Dentro Ahora") & Lista de Evacuación:** Empareja entradas y salidas del día por zona/puerta y exporta un reporte HTML imprimible ante emergencias.
+4. **Pre-Nómina de Horas Trabajadas y Extras (CSV):** Suma minutos trabajados y horas extra excluyendo penalización de tardanzas justificadas, descargable en CSV (`?format=csv`).
+5. **Consentimiento Biométrico & Derecho al Olvido:** Bloquea cualquier enrolamiento sin consentimiento firmado y permite revocar plantillas (`REVOKED`), eliminando fotos locales sin perder el historial laboral.
+
+---
+
+## 🔐 Arquitectura Desacoplada por Rol (RBAC)
+
+| Ruta SPA | Rol Autorizado | Responsabilidades Clave | Restricciones (HTTP 401/403) |
+| :--- | :--- | :--- | :--- |
+| `/` · `/arquitectura` | **Público** | Vitrina comercial Edge-to-Hub y acceso rápido en modo Showcase | No expone personal ni registros |
+| `/kiosko` | **Terminal Pública (Sin login)** | Pantalla de bienvenida en puerta (`IN`/`OUT`, puntualidad, Liveness EAR) y simulador | Sin edición ni listados privados |
+| `/guardia` | **`operador`**, `admin` | Telemetría Android `/health` (batería/FPS), aforo en vivo/evacuación, alertas EAR y enrolamiento | No crea turnos, no justifica ni ve pre-nómina |
+| `/rrhh` | **`rrhh`**, `admin` | Gestión de turnos, justificación de tardanzas, Pre-Nómina CSV y Derecho al Olvido | No registra nodos cámara ni gestiona usuarios |
+| `/admin` | **`admin`** | Usuarios RBAC, parámetros `EAR` / `128D`, nodos Edge y bitácora `audit_logs` | Acceso total auditado |
+
+---
+
+## 🏛️ Arquitectura Edge-to-Hub (Android Camera Node + BioGate Hub)
 
 ```mermaid
 flowchart TD
-    subgraph Mobile["NODO MÓVIL ANDROID"]
-        A["android-mjpeg-camera-node (CameraX + NanoHTTPD)"]
+    subgraph Edge["NODO EDGE ANDROID v2.0"]
+        A["CameraX + NanoHTTPD (:8080/video · /snapshot · /health)"]
+        B["OkHttp3 IO (POST /register + X-API-Key + X-Node-Id)"]
     end
 
-    subgraph Server["SERVIDOR IA PYTHON - INSTANCIA ÚNICA COMPARTIDA"]
-        B["Flask Thread (:5000) /register & /delete (X-API-Key)"]
-        C["VisionAttendanceSystem (threading.Lock + 128D HOG)"]
-        D["Anti-Spoofing Opcional (Eye Aspect Ratio - EAR)"]
-        E["Streamlit Dashboard en Vivo (app.py)"]
+    subgraph Hub["HUB CENTRAL BIOGATE v2.0"]
+        C["VisionAttendanceSystem (128D HOG + Liveness EAR)"]
+        D["FastAPI v2 RBAC (/api/v2/* + JWT HS256)"]
+        E["SQLite WAL (Turnos, Aforo, Spoof Alerts, Audit) + Firestore"]
     end
 
-    subgraph Storage["PERSISTENCIA HÍBRIDA"]
-        F["SQLite Local (asistencia.db + Cooldown 5 min)"]
-        G["Firebase Firestore (Cloud CRUD, save_local=False)"]
+    subgraph SPA["WEB DUAL-MODE (REACT 18 LAZY)"]
+        F["Publico: Vitrina + /kiosko"]
+        G["Consolas Lazy: /guardia · /rrhh · /admin"]
     end
 
-    A -->|GET :8080/video MJPEG Stream| C
-    A -->|POST :5000/register Multipart JPEG| B
-    B -->|Actualiza Encodings en RAM| C
-    C <--> D
-    C <--> E
-    C -->|Registra Asistencia Única| F
-    C -->|Sincroniza Nube| G
-    G -.->|Fallback Automático| F
-
-    classDef mob fill:#311042,stroke:#EC4899,stroke-width:2px,color:#F1F5F9;
-    classDef srv fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F1F5F9;
-    classDef db fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#F1F5F9;
-
-    class A mob;
-    class B,C,D,E srv;
-    class F,G db;
+    A -->|MJPEG + Telemetria| C
+    A -->|/health| D
+    B -->|Multipart JPEG| C
+    C --> D --> E
+    F --> D
+    G -->|Bearer JWT| D
 ```
 
 ---
 
-## 🔀 Flujo de Enrolamiento Caliente y Reconocimiento Biométrico
+## 🔀 Flujo Anti-Spoofing, Turnos y Pre-Nómina
 
 ```mermaid
-sequenceDiagram
-    autonumber
-    actor Cam as App Android (CameraX)
-    participant Flask as Flask API (:5000)
-    participant Core as VisionAttendanceSystem (Shared Lock)
-    participant DB as SQLite Cooldown + Firestore
-
-    Cam->>Flask: POST /register (X-API-Key + name + JPEG 90%)
-    Flask->>Core: Validación HMAC + extracción embedding 128D
-    Core-->>Flask: Actualiza known_face_encodings en tiempo real
-    loop Cada N frames del Stream :8080/video
-        Cam->>Core: Frame MJPEG -> Detección HOG + Distancia <= 0.55
-        opt ENABLE_LIVENESS_EAR = true
-            Core->>Core: Verifica Eye Aspect Ratio >= EAR_BLINK_THRESHOLD
-        end
-        Core->>DB: Registra SQLite (cooldown 300s) + Firestore (save_local=False)
-    end
+flowchart LR
+    P["Rostro Detectado en Puerta"] --> C{"Consentimiento Vigente?"}
+    C -->|Revocado| R1["Rechazo HTTP 403"]
+    C -->|Si| L{"Liveness EAR >= 0.21?"}
+    L -->|No - Foto/Pantalla| SA["Bloqueo + Alerta OPEN en /guardia"]
+    L -->|Si| T["Evaluar Turno + Tolerancia"]
+    T --> EV["Evento ON_TIME o LATE + Actualiza Aforo Vivo"]
+    EV --> RRHH["Justificacion RRHH -> Calculo Pre-Nomina CSV"]
 ```
 
 ---
 
-## 🛠️ Correcciones Clave Aplicadas
+## 🚀 Despliegue y Verificación Local
 
-* **Instancia Única Compartida (`app.py`):** Streamlit reutiliza `servidor_enrolamiento_activo`, eliminando el bug de doble instancia donde un usuario registrado vía Android no era visible en el stream hasta reiniciar.
-* **Sin Doble Escritura SQLite (`firebase_manager.py`):** Parámetro `save_local=False` cuando `main_vision.py` ya registró la marca local en `Database`.
-* **Seguridad de Endpoints (`main_vision.py` · `config.py`):** Validación en tiempo constante (`hmac.compare_digest`) vía `X-API-Key` cuando se configura `ENROLLMENT_API_KEY`.
-* **Liveness Ocular (`calcular_ear`):** Detección opcional de ojos abiertos/parpadeo mediante 6 landmarks oculares.
-* **Higiene Biométrica y Secretos:** Excluidos `serviceAccountKey.json`, `dataset/*.jpg`/`*.jpeg`, `asistencia.db` y `settings.json` con IPs personales (incluye plantillas `.example.json`).
+```powershell
+# 1. Pruebas Backend v1 + v2 (Cooldown, EAR, Flask Key, RBAC, Turnos, Aforo, Nómina y Olvido)
+python tests/test_attendance_core.py
+python tests/test_v2_biogate_rbac_and_shifts.py
 
----
+# 2. Pruebas, Lint y Build Frontend SPA
+npm --prefix web install
+npm --prefix web test
+npm --prefix web run lint
+npm --prefix web run build
 
-## 📂 Estructura del Repositorio
-
-```text
-ai-facial-attendance-iot/
-├── app.py                          # Panel interactivo Streamlit (KPIs, stream y gestión CRUD)
-├── main_vision.py                  # Motor OpenCV/face_recognition + Flask API + EAR Liveness
-├── config.py                       # Configuración centralizada, EAR y variables de entorno
-├── db_manager.py                   # SQLite con cooldown por persona (300 s por defecto)
-├── firebase_manager.py             # CRUD Cloud Firestore con fallback automático a SQLite
-├── dataset/README.md               # Directorio de rostros (imágenes ignoradas en Git)
-├── settings.example.json           # Plantilla de cámara y tolerancia
-├── serviceAccountKey.example.json  # Plantilla de credenciales Firebase Admin
-├── tests/test_attendance_core.py   # Pruebas unitarias (Cooldown, Cloud, EAR y Auth Flask)
-└── requirements.txt                # Dependencias completas (incl. face-recognition y requests)
+# 3. Producción On-Premise con Docker Compose
+docker compose up --build -d
 ```
 
----
-
-## 🚀 Instalación, Configuración y Pruebas
-
-```bash
-# 1. Instalar dependencias (Python 3.10 / 3.11)
-pip install --upgrade pip "setuptools<70"
-pip install dlib-bin
-pip install -r requirements.txt
-
-# 2. Configurar plantillas locales (ignoradas por Git)
-cp settings.example.json settings.json
-# Opcional para Firebase Firestore:
-cp serviceAccountKey.example.json serviceAccountKey.json
-
-# 3. Ejecutar suite de pruebas unitarias
-python -m unittest tests/test_attendance_core.py -v
-
-# 4. Iniciar Dashboard + servidor de enrolamiento (:5000)
-run_dashboard.bat
-```
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:F97316,50:2563EB,100:0F172A&height=110&section=footer&text=BioGate%20IoT%20Attendance%20v2.0%20%C2%B7%20Edge%20Android%20%2B%20RBAC&fontSize=18&fontColor=F8FAFC" width="100%" />
+</div>
