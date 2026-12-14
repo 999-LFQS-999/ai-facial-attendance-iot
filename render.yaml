@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: biogate-iot-attendance-showcase
+    runtime: static
+    rootDir: web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_APP_MODE
+        value: showcase
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

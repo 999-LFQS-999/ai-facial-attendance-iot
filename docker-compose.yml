@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: biogate_api_v2
+    environment:
+      - BIOGATE_JWT_SECRET=${BIOGATE_JWT_SECRET:-change-this-production-secret}
+      - ENROLLMENT_API_KEY=${ENROLLMENT_API_KEY:-}
+      - ENABLE_LIVENESS_EAR=${ENABLE_LIVENESS_EAR:-true}
+    ports:
+      - "8000:8000"
+      - "5000:5000"
+    volumes:
+      - biogate_data:/app/dataset
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_MODE: production
+        VITE_API_URL: ""
+    container_name: biogate_web_v2
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  biogate_data:
