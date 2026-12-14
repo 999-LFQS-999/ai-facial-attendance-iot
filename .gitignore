@@ -1,8 +1,18 @@
 # Credenciales, configuracion local y base de datos
 serviceAccountKey.json
 asistencia.db*
+biogate_v2.db*
+*.db
+*.db-wal
+*.db-shm
 settings.json
 .env
+.env.*
+!.env.example
+
+# Frontend Vite / Node
+web/node_modules/
+web/dist/
 
 # Fotos biometricas reales (conservar solo dataset/README.md)
 dataset/*.jpg
