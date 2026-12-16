@@ -4,13 +4,15 @@
 
 # 👁️ BioGate IoT Attendance v2.0 (`ai-facial-attendance-iot`)
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/Hub%20API-FastAPI%20%2B%20JWT%20RBAC-009688?logo=fastapi&logoColor=white&style=for-the-badge)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-2563EB?logo=react&logoColor=white&style=for-the-badge)](https://react.dev/) [![OpenCV](https://img.shields.io/badge/Visi%C3%B3n-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Android Edge](https://img.shields.io/badge/Edge%20Node-Android%20MJPEG%20v2.0-22D3EE?logo=android&logoColor=black&style=for-the-badge)](../android-mjpeg-camera-node)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render%20Online-00E5FF?logo=render&logoColor=black&style=for-the-badge)](https://biogate-iot-attendance-showcase.onrender.com) [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white&style=for-the-badge)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/Hub%20API-FastAPI%20%2B%20JWT%20RBAC-009688?logo=fastapi&logoColor=white&style=for-the-badge)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite-2563EB?logo=react&logoColor=white&style=for-the-badge)](https://react.dev/) [![OpenCV](https://img.shields.io/badge/Visi%C3%B3n-OpenCV%20%2B%20dlib%20128D-5C3EE8?logo=opencv&logoColor=white&style=for-the-badge)](https://opencv.org/) [![Android Edge](https://img.shields.io/badge/Edge%20Node-Android%20MJPEG%20v2.0-22D3EE?logo=android&logoColor=black&style=for-the-badge)](../android-mjpeg-camera-node)
 
 </div>
 
 ---
 
 ### 🌟 Propuesta Comercial & Ecosistema Edge-to-Hub
+
+🌐 **Demo Interactiva en Vivo:** [https://biogate-iot-attendance-showcase.onrender.com](https://biogate-iot-attendance-showcase.onrender.com)
 
 **BioGate IoT Attendance v2.0** transforma smartphones Android dedicados (mediante su nodo compañero **[`android-mjpeg-camera-node`](../android-mjpeg-camera-node)** v2.0) o cámaras IP/USB en una plataforma empresarial de control de asistencia **Dual-Mode**:
 
